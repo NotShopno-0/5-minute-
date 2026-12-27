@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5 Minute Bowl | Korean food in Koreatown, LA</title>
+<meta name="claude:search" content="A one-page website for 5 Minute Bowl, a Korean food court restaurant in Koreatown, Los Angeles. Visitors can filter the menu, see whether it is open, call, and get directions. Bold red and yellow design with a steaming bowl illustration.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#24120d;--soft:#fdeee4;--red:#c9261b;--yolk:#ffc53d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1c100c;--ink:#fff3e8;--soft:#2e1b14}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c100c;--ink:#fff3e8;--soft:#2e1b14}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--red);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:3px}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--red);color:#fff}
+header .w{display:flex;justify-content:space-between;align-items:center;height:62px;gap:12px}
+header b{font-weight:800;font-size:1.15rem;white-space:nowrap}
+nav{display:flex;gap:18px}nav a{text-decoration:none;font-weight:600}
+h1,h2,h3{line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(3rem,10vw,6.4rem)}
+h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:20px}
+.hero{background:var(--red);color:#fff;padding:36px 0 56px;overflow:hidden}
+.hero .w{display:grid;gap:36px;align-items:center}
+@media(min-width:760px){.hero .w{grid-template-columns:1.3fr 1fr}}
+.hero p{margin:18px 0 24px;font-size:1.2rem;max-width:30ch}
+.btn{display:inline-block;padding:13px 24px;border-radius:40px;background:var(--yolk);color:#24120d;font-weight:800;text-decoration:none;margin:0 8px 10px 0}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+#open{display:block;font-weight:600;margin-top:8px}
+.bowl{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:auto}
+.pot{position:absolute;inset:38% 0 6%;background:#24120d;border-radius:10% 10% 50% 50%/10% 10% 90% 90%}
+.soup{position:absolute;inset:27% 0 auto;height:23%;border-radius:50%;background:radial-gradient(circle at 62% 45%,#ffb300 0 9%,#fff 10% 19%,transparent 20%),radial-gradient(ellipse 14% 26% at 28% 50%,#fff8e8 98%,transparent),radial-gradient(ellipse 8% 14% at 42% 70%,#2f8a50 98%,transparent),#f0641e;border:10px solid #24120d}
+.steam{position:absolute;top:0;width:12px;height:22%;border-radius:9px;background:#fff;opacity:.5;animation:s 2.6s ease-in-out infinite}
+@keyframes s{50%{transform:translateY(-12px) skewX(14deg);opacity:.15}}
+@media(prefers-reduced-motion:reduce){.steam{animation:none}html{scroll-behavior:auto}}
+section{padding:56px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips button{font:600 1rem inherit;font-family:inherit;padding:10px 18px;border-radius:30px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));column-gap:40px;list-style:none;padding:0}
+.menu li{padding:18px 0;border-bottom:2px dotted color-mix(in srgb,var(--ink) 30%,transparent)}
+.menu h3{font-size:1.35rem;margin-bottom:4px}
+.note{font-size:.9rem;opacity:.75;margin-top:18px}
+.ban{background:var(--yolk);color:#24120d}
+ol{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));padding:0;list-style-position:inside}
+ol li::marker{font-size:2.4rem;font-weight:800}
+ol h3{font-size:1.4rem;margin:6px 0}
+.visit{background:var(--soft)}
+.visit .g{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+footer{padding:28px 0;font-size:.9rem}
+header nav{gap:clamp(10px,2.5vw,22px);font-size:.95rem}
+nav a{background:linear-gradient(var(--yolk),var(--yolk)) 0 100%/0 3px no-repeat;transition:background-size .35s}nav a:hover{background-size:100% 3px}
+@media(max-width:430px){header b{font-size:.95rem}header nav{font-size:.85rem}}
+.btn,.chips button{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s}
+.btn:hover,.chips button:hover{transform:translateY(-3px)}
+.hero .w>div:first-child>*{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.hero p{animation-delay:.12s!important}.hero .btn{animation-delay:.22s!important}
+.bowl{animation:float 6s ease-in-out infinite}
+@keyframes up{from{opacity:0;translate:0 24px}}
+@keyframes float{50%{translate:0 -10px}}
+.tape{overflow:hidden;background:#24120d;color:#ffc53d;font-weight:800;font-size:1.3rem;white-space:nowrap;padding:12px 0}
+.tape div{display:inline-block;animation:run 24s linear infinite}.tape span{padding:0 22px}
+@keyframes run{to{transform:translateX(-50%)}}
+.stars{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.dish{text-align:center;padding:28px 20px;background:var(--soft);border-radius:200px 200px 20px 20px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.dish:hover{transform:translateY(-8px)}.dish:hover i{rotate:40deg}
+.dish i{display:block;width:150px;aspect-ratio:1;margin:0 auto 18px;border-radius:50%;border:14px solid #24120d;transition:rotate .7s cubic-bezier(.2,.8,.2,1)}
+.d1{background:radial-gradient(circle at 35% 35%,#fff1df 0 12%,transparent 13%),radial-gradient(circle at 65% 60%,#ff8a65 0 16%,transparent 17%),radial-gradient(circle at 60% 28%,#2f8a50 0 8%,transparent 9%),#e8531c}
+.d2{background:radial-gradient(ellipse 30% 18% at 38% 40%,#f6d9a0 96%,transparent),radial-gradient(ellipse 30% 18% at 60% 66%,#e9bd73 96%,transparent),#fff8ee}
+.d3{background:radial-gradient(circle at 50% 50%,#ffc53d 0 14%,transparent 15%),repeating-radial-gradient(circle at 42% 55%,#c9261b 0 5px,#f3b08a 6px 10px)}
+.big{font-size:clamp(3.5rem,12vw,6rem);font-weight:800;line-height:1}
+.quotes{columns:280px;column-gap:18px;margin-top:22px}
+blockquote{break-inside:avoid;margin:0 0 18px;padding:24px;border-radius:20px;background:var(--soft);font-size:1.25rem;font-weight:600}
+blockquote cite{display:block;margin-top:12px;font:400 .9rem inherit;opacity:.7}
+.js .rv{opacity:0;translate:0 30px}.rv{transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1),transform .4s}.js .rv.in{opacity:1;translate:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.menu{gap:16px}.menu li{border:0;border-radius:18px;background:var(--soft);padding:20px}
+.menu li.no{display:none}
+.add{display:block;margin-top:14px;padding:8px 18px;border:0;border-radius:30px;background:var(--red);color:#fff;font:800 .95rem inherit;cursor:pointer}
+.field,dialog select{width:100%;padding:13px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:14px}
+.finder{background:#24120d;color:#fff;border-radius:28px;padding:28px}
+#pick{font-size:1.8rem;font-weight:800;margin:18px 0;min-height:1.6em;color:var(--yolk)}
+details{border-bottom:2px solid var(--soft);padding:16px 0}summary{font-weight:800;cursor:pointer}
+.dock{position:sticky;bottom:0;z-index:8;display:flex;justify-content:center;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);box-shadow:0 -6px 20px #0002}
+.dock>*{flex:1;max-width:180px;text-align:center;padding:12px 6px;border-radius:30px;border:0;background:var(--soft);color:var(--ink);font:800 .95rem inherit;text-decoration:none;cursor:pointer}
+.dock #cartBtn{background:var(--red);color:#fff}
+dialog{width:min(460px,94vw);max-height:85vh;border:0;border-radius:24px;padding:24px;background:var(--bg);color:var(--ink);margin:auto}
+dialog::backdrop{background:#000a}dialog[open]{animation:up .35s}
+.row{display:flex;align-items:center;gap:10px;margin:10px 0}.row span{flex:1;font-weight:600}
+.row button{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:1.2rem}
+#out{white-space:pre-wrap;font:inherit;margin:10px 0}
+</style>
+</head>
+<body>
+<header><div class="w"><b>5 Minute Bowl</b><nav><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#order">Order</a><a href="#visit">Visit</a></nav></div></header>
+<main>
+<div class="hero"><div class="w">
+<div>
+<h1>Hot Korean bowls, fast.</h1>
+<p>Bubbling soups, hearty plates and free side dishes in the heart of Koreatown.</p>
+<a class="btn" href="#menu">See the menu</a><a class="btn alt" href="tel:+12134270999">Call to ask or order</a>
+<span id="open">Open daily, 10 AM to 8 PM</span>
+</div>
+<div class="bowl" role="img" aria-label="Illustration of a steaming bowl of soup with an egg">
+<i class="steam" style="left:30%"></i><i class="steam" style="left:49%;animation-delay:-.9s"></i><i class="steam" style="left:68%;animation-delay:-1.7s"></i>
+<div class="pot"></div><div class="soup"></div>
+</div>
+</div></div>
+
+<div class="tape" aria-hidden="true"><div><span>Seafood soup</span><span>Kimchi stew</span><span>Fried dumplings</span><span>Bulgogi stew</span><span>Cold noodles</span><span>Seafood soup</span><span>Kimchi stew</span><span>Fried dumplings</span><span>Bulgogi stew</span><span>Cold noodles</span></div></div>
+
+<section><div class="w"><h2>Start with these</h2><div class="stars">
+<article class="dish rv"><i class="d1"></i><h3>Seafood soup</h3><p>Hot, hearty and available in XL.</p></article>
+<article class="dish rv"><i class="d2"></i><h3>Fried dumplings</h3><p>Big, crisp and made for sharing.</p></article>
+<article class="dish rv"><i class="d3"></i><h3>Spicy cold noodles</h3><p>Chewy, fiery and refreshing.</p></article>
+</div></div></section>
+
+<section id="menu"><div class="w">
+<h2>What are you craving?</h2>
+<div class="chips" role="group" aria-label="Filter menu">
+<button data-f="all" aria-pressed="true">Everything</button>
+<button data-f="soup" aria-pressed="false">Soups and stews</button>
+<button data-f="plate" aria-pressed="false">Rice and plates</button>
+<button data-f="more" aria-pressed="false">Noodles and sides</button>
+</div>
+<ul class="menu">
+<li data-c="soup"><h3>Seafood soup</h3>A big, brimming bowl. Ask about the XL.</li>
+<li data-c="soup"><h3>Spicy beef and tofu soup</h3>Soft tofu and beef in a fiery broth.</li>
+<li data-c="soup"><h3>Kimchi stew</h3>Tangy, spicy, deeply comforting.</li>
+<li data-c="soup"><h3>Beef bulgogi stew</h3>Marinated beef simmered with vegetables.</li>
+<li data-c="plate"><h3>Braised spicy pork rib</h3>Tender ribs with seaweed soup.</li>
+<li data-c="plate"><h3>Teriyaki chicken with rice</h3>Sweet, savory and simple.</li>
+<li data-c="plate"><h3>Fried pork and shrimp</h3>Crisp, golden and filling.</li>
+<li data-c="more"><h3>Spicy cold noodles</h3>Chewy noodles with a side of warm beef broth.</li>
+<li data-c="more"><h3>Fried dumplings</h3>Generously sized and great for sharing.</li>
+<li data-c="more"><h3>Korean pancake</h3>A crisp, savory classic.</li>
+</ul>
+<p class="note">A sample of dishes. Availability and prices can change, so check at the counter or call.</p>
+</div></section>
+
+<section id="reviews"><div class="w">
+<h2>What guests say</h2>
+<p><span class="big">4.4</span> out of 5 from 45 Google ratings, as of December 2026</p>
+<div class="quotes">
+<blockquote class="rv">“I ordered the seafood soup in XL size, and it was delicious!”<cite>Google review</cite></blockquote>
+<blockquote class="rv">“Very good food, friendly service, quick food delivery and great value.”<cite>Google review</cite></blockquote>
+<blockquote class="rv">“They don't push tips unlike a lot of food court kitchens”<cite>Google review</cite></blockquote>
+<blockquote class="rv">“food is always fresh”<cite>Google review</cite></blockquote>
+<blockquote class="rv">“The food is good and prices are reasonable here.”<cite>Google review</cite></blockquote>
+</div>
+<a class="btn alt" href="https://maps.app.goo.gl/N5fyUJGHpiHTuEbQ9" target="_blank" rel="noopener">Read reviews on Google Maps</a>
+</div></section>
+
+<section class="ban" id="order"><div class="w">
+<h2>How ordering works</h2>
+<ol>
+<li><h3>Order at the counter</h3>Not sure what to get? Ask for a recommendation.</li>
+<li><h3>Take your pager</h3>Grab a seat in the food court while we cook.</li>
+<li><h3>Pick up and dig in</h3>Enjoy your bowl with kimchi, spicy cucumbers and daikon.</li>
+</ol>
+</div></section>
+
+<section class="visit" id="visit"><div class="w"><h2>Come hungry</h2><div class="g">
+<div><h3>Find us</h3><p>440 S Vermont Ave, Ste 101<br>Los Angeles, CA 90020</p><p>Inside the Galleria market food court, behind the bakery. Park in the garage and take the elevator or escalator to the first floor.</p></div>
+<div><h3>Hours</h3><p>Every day<br>10:00 AM to 8:00 PM</p><p><a href="tel:+12134270999">(213) 427-0999</a></p>
+<a class="btn" href="https://maps.app.goo.gl/N5fyUJGHpiHTuEbQ9" target="_blank" rel="noopener">Get directions</a></div>
+</div></div></section>
+</main>
+<section><div class="w"><div class="finder"><h2>Can't decide?</h2><p>Pick a mood and we'll choose your bowl.</p>
+<div id="moods"><button class="btn" data-m="spicy">Bring the heat</button><button class="btn" data-m="mild">Keep it mild</button><button class="btn" data-m="soup">Something soupy</button></div>
+<p id="pick" aria-live="polite"></p><button class="btn alt" id="pickAdd" hidden>Add to my order</button></div></div></section>
+<section><div class="w"><h2>Good to know</h2>
+<details><summary>Can I order online?</summary><p>Build your list here, then call us or show it at the counter.</p></details>
+<details><summary>Where do I park?</summary><p>Use the garage, then take the elevator or escalator to the first floor.</p></details>
+<details><summary>Do side dishes cost extra?</summary><p>Guests report complimentary kimchi, spicy cucumbers and daikon.</p></details>
+<p style="margin-top:22px"><button class="btn" id="share">Share this page</button><button class="btn alt" id="theme">Light or dark</button></p></div></section>
+<div class="dock"><a href="tel:+12134270999">Call</a><a href="https://maps.app.goo.gl/N5fyUJGHpiHTuEbQ9" target="_blank" rel="noopener">Directions</a><button id="cartBtn">My order (0)</button></div>
+<dialog id="cart" aria-label="My order"><h3>My order</h3><div id="rows"></div>
+<label>Spice level<select id="spice"><option>Regular spice</option><option>Mild, if possible</option><option>Extra spicy, if possible</option></select></label>
+<label>Your name<input class="field" id="who" autocomplete="given-name"></label>
+<button class="btn" id="copy">Copy order</button><a class="btn alt" href="tel:+12134270999">Call</a><button class="btn alt" id="shut">Close</button><p id="out" aria-live="polite"></p></dialog>
+<footer><div class="w">5 Minute Bowl, Koreatown, Los Angeles</div></footer>
+<script>
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('.menu li').forEach(li=>li.hidden=b.dataset.f!=='all'&&li.dataset.c!==b.dataset.f);
+});
+try{
+ const h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',hourCycle:'h23'}).format(new Date());
+ document.getElementById('open').textContent=h>=10&&h<20?'Open now until 8 PM':'Closed now. Opens at 10 AM';
+}catch(e){}
+if('IntersectionObserver' in window){
+ document.documentElement.classList.add('js');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+ document.querySelectorAll('.rv,.menu li,ol li').forEach(el=>{el.classList.add('rv');io.observe(el)});
+}
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),items=[...document.querySelectorAll('.menu li')],name=li=>li.querySelector('h3').textContent;
+let cart={};try{cart=JSON.parse(localStorage.getItem('cart'))||{}}catch(e){}
+function draw(){
+ const box=$('#rows');box.textContent='';let n=0;
+ for(const k in cart){n+=cart[k];const r=document.createElement('div');r.className='row';const s=document.createElement('span');s.textContent=cart[k]+' × '+k;r.append(s);
+  for(const [t,d] of [['−',-1],['+',1]]){const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',(d>0?'Add ':'Remove ')+k);b.onclick=()=>change(k,d);r.append(b)}
+  box.append(r)}
+ if(!n)box.textContent='Nothing yet. Add a dish from the menu.';
+ $('#cartBtn').textContent='My order ('+n+')';$('#out').textContent='';
+}
+function change(k,d){cart[k]=(cart[k]||0)+d;if(cart[k]<1)delete cart[k];try{localStorage.setItem('cart',JSON.stringify(cart))}catch(e){}draw()}
+items.forEach(li=>{const b=document.createElement('button');b.className='add';b.textContent='Add to order';b.onclick=()=>{change(name(li),1);b.textContent='Added';setTimeout(()=>b.textContent='Add to order',900)};li.append(b)});
+const q=document.createElement('input');q.className='field';q.type='search';q.placeholder='Search dishes, like tofu or pork';q.setAttribute('aria-label','Search the menu');$('.chips').before(q);
+q.oninput=()=>items.forEach(li=>li.classList.toggle('no',!li.textContent.toLowerCase().includes(q.value.toLowerCase())));
+let picked='';
+document.querySelectorAll('#moods button').forEach(b=>b.onclick=()=>{const m=b.dataset.m,hot=li=>/spicy|kimchi/i.test(li.textContent);
+ const l=items.filter(li=>m==='soup'?li.dataset.c==='soup':m==='spicy'?hot(li):!hot(li)).map(name).filter(x=>x!==picked);
+ picked=l[Math.floor(Math.random()*l.length)];$('#pick').textContent=picked;$('#pickAdd').hidden=false});
+$('#pickAdd').onclick=()=>{change(picked,1);$('#cart').showModal()};
+$('#cartBtn').onclick=()=>$('#cart').showModal();$('#shut').onclick=()=>$('#cart').close();
+$('#copy').onclick=async()=>{const k=Object.keys(cart);if(!k.length)return;
+ const t='Order'+($('#who').value?' for '+$('#who').value:'')+':\n'+k.map(x=>cart[x]+' × '+x).join('\n')+'\n'+$('#spice').value;
+ try{await navigator.clipboard.writeText(t);$('#out').textContent='Copied:\n'+t}catch(e){$('#out').textContent=t}};
+$('#share').onclick=async e=>{const d={title:'5 Minute Bowl',text:'5 Minute Bowl, 440 S Vermont Ave, Los Angeles',url:'https://maps.app.goo.gl/N5fyUJGHpiHTuEbQ9'};
+ try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.text+' '+d.url);e.target.textContent='Copied'}}catch(x){}};
+$('#theme').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
+draw();
+})();
+</script>
+</body>
+</html>
